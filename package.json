@@ -8,7 +8,7 @@
     "youtube-studio-mcp": "./src/index.js"
   },
   "scripts": {
-    "start": "node src/index.js",
+    "start": "node --max-http-header-size=65536 src/index.js",
     "test": "node --test test/*.test.js",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",

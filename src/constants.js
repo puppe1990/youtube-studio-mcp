@@ -15,11 +15,12 @@ export const FEEDBACK_POLL_ATTEMPTS = 30
 export const FEEDBACK_POLL_MS = 2000
 export const DEFAULT_PAGE_SIZE = 30
 
+export const FEATURE_MASK_ALL = { all: true }
+
 export const CHANNEL_MASK = {
   channelId: true,
   title: true,
-  channelHandle: true,
-  features: { customThumbnails: true },
+  features: FEATURE_MASK_ALL,
 }
 
 export const VIDEO_MASK = {
@@ -28,8 +29,8 @@ export const VIDEO_MASK = {
   privacy: true,
   lengthSeconds: true,
   timePublishedSeconds: true,
-  draftState: { isDraft: true },
-  shorts: { isShortsRenderable: true, isShortsEligible: true },
-  metrics: { viewCount: true },
+  draftStatus: true,
+  shorts: FEATURE_MASK_ALL,
+  publicMetrics: FEATURE_MASK_ALL,
   contentType: true,
 }

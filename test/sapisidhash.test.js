@@ -6,13 +6,14 @@ import { TEST_NOW_MS, TEST_SAPISID, TEST_SAPISID_TOKEN } from './factories.js'
 
 const ORIGIN = 'https://studio.youtube.com'
 
-test('sapisidHash is unix_sha1_u of timestamp SAPISID origin', () => {
+test('sapisidHash is unix_sha1 of timestamp SAPISID origin', () => {
   assert.equal(sapisidHash(TEST_SAPISID, ORIGIN, TEST_NOW_MS), TEST_SAPISID_TOKEN)
 })
 
-test('authorizationHeader repeats the token on SAPISIDHASH 1PHASH and 3PHASH', () => {
+test('authorizationHeader is SAPISIDHASH unix_sha1', () => {
   assert.equal(
     authorizationHeader(TEST_SAPISID, ORIGIN, TEST_NOW_MS),
-    `SAPISIDHASH ${TEST_SAPISID_TOKEN} SAPISID1PHASH ${TEST_SAPISID_TOKEN} SAPISID3PHASH ${TEST_SAPISID_TOKEN}`,
+    `SAPISIDHASH ${TEST_SAPISID_TOKEN}`,
   )
+  assert.equal(authorizationHeader(TEST_SAPISID, ORIGIN, TEST_NOW_MS).includes('_u'), false)
 })

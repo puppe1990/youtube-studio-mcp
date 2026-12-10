@@ -23,10 +23,25 @@ export function videoUrl(videoId, isShort) {
   return `${WATCH_ORIGIN}/watch?v=${videoId}`
 }
 
-function customThumbnailsOf(channel) {
-  const flag = channel?.features?.customThumbnails
-  if (flag === 'ENABLED' || flag === true) return true
+function featureEnabled(flag) {
+  if (flag === true || flag === 'ENABLED') return true
+  const status = asText(flag?.status)
+  if (status === 'CREATOR_FEATURE_STATUS_ENABLED' || status === 'ENABLED') return true
   return Boolean(flag?.enabled)
+}
+
+function customThumbnailsOf(channel) {
+  return featureEnabled(channel?.features?.customThumbnails)
+}
+
+function isDraftOf(row) {
+  if (row?.draftState?.isDraft === true || row?.isDraft === true) return true
+  const status = asText(row?.draftStatus)
+  return Boolean(status) && status !== 'DRAFT_STATUS_NONE'
+}
+
+function viewCountOf(row) {
+  return row?.metrics?.viewCount ?? row?.publicMetrics?.viewCount ?? row?.viewCount ?? null
 }
 
 /** Signed-in Studio channel without PII.
@@ -56,12 +71,12 @@ export function compactVideo(row) {
     videoId,
     title: asText(row?.title),
     privacy: privacyOf(row),
-    isDraft: Boolean(row?.draftState?.isDraft || row?.isDraft),
+    isDraft: isDraftOf(row),
     isShort,
     durationSeconds: Number(row?.lengthSeconds || row?.durationSeconds || 0) || null,
     url: videoUrl(videoId, isShort),
     publishedAt: published ? new Date(Number(published) * 1000).toISOString() : null,
-    viewCount: row?.metrics?.viewCount ?? row?.viewCount ?? null,
+    viewCount: viewCountOf(row),
   }
 }
 

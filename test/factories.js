@@ -9,7 +9,7 @@ faker.seed(20261210)
 export const TEST_SAPISID = 'test-sapisid'
 export const TEST_COOKIE = `SAPISID=${TEST_SAPISID}; SID=sid-test; LOGIN_INFO=login-test`
 export const TEST_NOW_MS = 1765400000000
-export const TEST_SAPISID_TOKEN = '1765400000_e0a2162e70e6cc31dbb25f78b7c330b3746e804c_u'
+export const TEST_SAPISID_TOKEN = '1765400000_e0a2162e70e6cc31dbb25f78b7c330b3746e804c'
 export const TEST_UUID = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
 export const TEST_PAGE_ID = '114599617643752332703'
 export const TEST_VISITOR = 'CgtTESTVISITOR'

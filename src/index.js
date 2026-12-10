@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* Studio Set-Cookie overflows Node's 16 KiB default (UND_ERR_HEADERS_OVERFLOW). */
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'

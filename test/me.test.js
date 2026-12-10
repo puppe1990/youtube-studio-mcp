@@ -41,6 +41,8 @@ test('fetchMe compacta o canal e manda SAPISIDHASH no Innertube', async () => {
   assert.equal(String(innertube.headers.authorization).includes(TEST_SAPISID_TOKEN), true)
   assert.equal(innertube.body.channelIds[0], channelId)
   assert.equal(String(innertube.headers['x-youtube-client-name']), '62')
+  assert.deepEqual(innertube.body.mask.features, { all: true })
+  assert.equal(innertube.body.mask.features.customThumbnails, undefined)
 })
 
 test('fetchMe throws when the channel list is empty', async () => {

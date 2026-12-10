@@ -29,9 +29,12 @@ test('fetchVideos lista longs e exclui CREATOR_CONTENT_TYPE_SHORTS', async () =>
   const call = fetchImpl.calls.find((item) =>
     item.parsed.pathname.includes('/creator/list_creator_videos'),
   )
-  const predicate = call.body.filter.and.predicates[0]
-  assert.equal(predicate.not.contentTypeIs, 'CREATOR_CONTENT_TYPE_SHORTS')
+  const operand = call.body.filter.and.operands[0]
+  assert.equal(operand.not.operand.contentTypeIs.value, 'CREATOR_CONTENT_TYPE_SHORTS')
   assert.equal(call.body.order, 'VIDEO_ORDER_DISPLAY_TIME_DESC')
+  assert.deepEqual(call.body.mask.shorts, { all: true })
+  assert.equal(call.body.mask.draftStatus, true)
+  assert.deepEqual(call.body.mask.publicMetrics, { all: true })
 })
 
 test('fetchVideos lista shorts com contentTypeIs SHORTS', async () => {
@@ -44,5 +47,5 @@ test('fetchVideos lista shorts com contentTypeIs SHORTS', async () => {
   const call = fetchImpl.calls.find((item) =>
     item.parsed.pathname.includes('/creator/list_creator_videos'),
   )
-  assert.equal(call.body.filter.and.predicates[0].contentTypeIs, 'CREATOR_CONTENT_TYPE_SHORTS')
+  assert.equal(call.body.filter.and.operands[0].contentTypeIs.value, 'CREATOR_CONTENT_TYPE_SHORTS')
 })

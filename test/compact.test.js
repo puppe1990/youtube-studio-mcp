@@ -17,6 +17,21 @@ test('compactMe keeps public fields', () => {
   })
 })
 
+test('compactMe treats CREATOR_FEATURE_STATUS_ENABLED as customThumbnails', () => {
+  const channelId = fakeChannelId()
+  const me = compactMe({
+    channels: [
+      {
+        channelId,
+        title: 'Purple Stock',
+        features: { customThumbnails: { status: 'CREATOR_FEATURE_STATUS_ENABLED' } },
+      },
+    ],
+  })
+  assert.equal(me.customThumbnails, true)
+  assert.equal(me.handle, null)
+})
+
 test('compactMe throws when channelId is missing', () => {
   assert.throws(
     () => compactMe({ channels: [{ title: 'x' }] }),
@@ -35,6 +50,24 @@ test('compactVideo builds watch or shorts URL', () => {
   const shortVideo = compactVideo(videoRow({ videoId: shortId, isShort: true, title: 'curto' }))
   assert.equal(shortVideo.url, `https://www.youtube.com/shorts/${shortId}`)
   assert.equal(shortVideo.isShort, true)
+})
+
+test('compactVideo reads draftStatus and publicMetrics from Studio', () => {
+  const videoId = fakeVideoId()
+  const video = compactVideo({
+    videoId,
+    title: 'Controle de estoque',
+    privacy: 'VIDEO_PRIVACY_PUBLIC',
+    lengthSeconds: '189',
+    timePublishedSeconds: '1763567255',
+    draftStatus: 'DRAFT_STATUS_NONE',
+    contentType: 'CREATOR_CONTENT_TYPE_VIDEO',
+    publicMetrics: { viewCount: 99 },
+  })
+  assert.equal(video.isDraft, false)
+  assert.equal(video.durationSeconds, 189)
+  assert.equal(video.viewCount, 99)
+  assert.equal(video.isShort, false)
 })
 
 test('compactVideo throws when videoId is missing', () => {

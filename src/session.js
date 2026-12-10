@@ -72,7 +72,9 @@ export function parseYtcfg(html) {
     channelId: asText(cfg.CHANNEL_ID || cfg.DELEGATED_CHANNEL_ID),
     pageId: asText(cfg.DELEGATED_SESSION_ID || user.onBehalfOfUser),
     serializedDelegationContext: asText(
-      user.serializedDelegationContext || cfg.SERIALIZED_DELEGATION_CONTEXT,
+      cfg.INNERTUBE_CONTEXT_SERIALIZED_DELEGATION_CONTEXT ||
+        user.serializedDelegationContext ||
+        cfg.SERIALIZED_DELEGATION_CONTEXT,
     ),
     hl: asText(client.hl || 'pt') || 'pt',
     gl: asText(client.gl || 'BR') || 'BR',

@@ -16,7 +16,7 @@ Data API v3 stays out.
 git clone https://github.com/puppe1990/youtube-studio-mcp.git
 cd youtube-studio-mcp
 npm ci
-npm start
+node --max-http-header-size=65536 src/index.js
 ```
 
 ## Auth

@@ -17,7 +17,9 @@ wins when non-empty. Recapture `--profile youtube-studio`. Never echo cookie,
 attestation/BotGuard blobs.
 
 SAPISIDHASH = SHA-1 `{unix} {SAPISID} {https://studio.youtube.com}` in the
-header form `SAPISIDHASH {ts}_{sha1}_u SAPISID1PHASH … SAPISID3PHASH …`.
+header form `SAPISIDHASH {ts}_{sha1}`. The Polariz `_u` + 1PHASH/3PHASH form
+returns live 401 UNAUTHENTICATED. Channel `mask.features` is `{ all: true }`
+(boolean `customThumbnails: true` is INVALID_ARGUMENT).
 Session bootstrap: GET Studio HTML, parse `ytcfg.set({...})` for client
 version, visitorData, channelId, pageId, serializedDelegationContext.
 

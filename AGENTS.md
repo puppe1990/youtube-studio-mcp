@@ -12,7 +12,7 @@ npm test            # node --test + @faker-js/faker
 npm run lint
 npm run format:check
 npm run ci          # prettier + lint + test
-npm start           # stdio MCP
+npm start           # stdio MCP (node --max-http-header-size=65536)
 ```
 
 Pre-commit: lint-staged + `npm test`. CI GitHub Actions = `npm run ci`.

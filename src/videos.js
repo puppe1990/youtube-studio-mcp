@@ -4,13 +4,12 @@ import { DEFAULT_PAGE_SIZE, STUDIO_ORIGIN, VIDEO_MASK } from './constants.js'
 import { wrapNetwork } from './yt-http.js'
 
 function shortsFilter(shorts) {
+  const shortsType = { contentTypeIs: { value: 'CREATOR_CONTENT_TYPE_SHORTS' } }
   if (shorts === true) {
-    return { and: { predicates: [{ contentTypeIs: 'CREATOR_CONTENT_TYPE_SHORTS' }] } }
+    return { and: { operands: [shortsType] } }
   }
   if (shorts === false) {
-    return {
-      and: { predicates: [{ not: { contentTypeIs: 'CREATOR_CONTENT_TYPE_SHORTS' } }] },
-    }
+    return { and: { operands: [{ not: { operand: shortsType } }] } }
   }
   return undefined
 }
